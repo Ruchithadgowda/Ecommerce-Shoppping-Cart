@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CartConquer - Premium Shopping Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo-section">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="logo">CartConquer</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav" id="nav">
+                    <a href="#shop" class="nav-link">Shop</a>
+                    <a href="#categories" class="nav-link">Categories</a>
+                    <a href="#deals" class="nav-link">Deals</a>
+                    <a href="#about" class="nav-link">About</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="header-actions">
+                    <button class="action-btn" id="searchBtn" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="profile-wrapper" style="position: relative;">
+                        <button class="action-btn" id="userBtn" aria-haspopup="true" aria-expanded="false" aria-label="Profile">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profileDropdown" style="display:none; position:absolute; right:0; top:44px; background:#fff; border:1px solid #eee; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.12); min-width:220px; z-index:300;">
+                            <div style="padding:12px 16px; font-weight:600; border-bottom:1px solid #f2f2f2;">Your Account</div>
+                            <a href="#" class="profile-link" data-action="open-profile" style="display:block; padding:10px 16px; color:#222; text-decoration:none;">Profile</a>
+                            <a href="#" class="profile-link" data-action="open-orders" style="display:block; padding:10px 16px; color:#222; text-decoration:none;">Orders</a>
+                            <a href="#" class="profile-link" data-action="open-wishlist" style="display:block; padding:10px 16px; color:#222; text-decoration:none;">Wishlist</a>
+                            <a href="#" class="profile-link" data-action="sign-in" id="signInLink" style="display:block; padding:10px 16px; color:#222; text-decoration:none; border-top:1px solid #f2f2f2;">Sign in</a>
+                            <a href="#" class="profile-link" data-action="sign-out" id="signOutLink" style="display:none; padding:10px 16px; color:#c00; text-decoration:none; border-top:1px solid #f2f2f2;">Sign out</a>
+                        </div>
+                    </div>
+                    <div class="cart-wrapper">
+                        <button class="action-btn" id="cartBtn" aria-label="Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                        <span class="cart-badge" id="cartBadge">3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-content">
+            <input type="text" placeholder="Search products..." class="search-input">
+            <button class="search-close" id="searchClose" aria-label="Close search">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sign In Modal -->
+    <div class="search-modal" id="signInModal">
+        <div class="search-content" style="max-width:420px;">
+            <h3 style="margin-bottom:12px;">Sign in</h3>
+            <form id="signInForm">
+                <input type="text" class="search-input" placeholder="Your name" id="authName" required style="margin-bottom:10px;">
+                <input type="email" class="search-input" placeholder="Email address" id="authEmail" required style="margin-bottom:10px;">
+                <button class="btn btn-primary" type="submit" style="width:100%;">Continue</button>
+            </form>
+            <button class="search-close" id="signInClose" aria-label="Close sign in">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="cart-close" id="cartClose" aria-label="Close cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount" id="cartTotal">₹0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-background">
+                <img src="assets/hero-banner.jpg" alt="Premium lifestyle products">
+                <div class="hero-overlay"></div>
+            </div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span>New Collection</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Discover
+                        <span class="hero-highlight">Premium Quality</span>
+                        Products
+                    </h1>
+                    
+                    <p class="hero-description">
+                        Elevate your lifestyle with our curated collection of premium products. 
+                        From cutting-edge technology to timeless accessories, find everything you need.
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i>
+                            Shop Now
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        
+                        <button class="btn btn-secondary">
+                            View Collection
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">10K+</div>
+                            <div class="stat-label">Happy Customers</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Premium Products</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">99%</div>
+                            <div class="stat-label">Satisfaction Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Decorative elements -->
+            <div class="hero-decoration hero-decoration-1"></div>
+            <div class="hero-decoration hero-decoration-2"></div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products" id="shop">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Products</h2>
+                    <p>Discover our handpicked selection of premium products, carefully curated for quality and style.</p>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically added here -->
+                </div>
+
+                <div class="load-more">
+                    <button class="btn btn-primary" id="loadMoreBtn">
+                        Load More Products
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="products" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Categories</h2>
+                    <p>Explore our top categories curated for you.</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card"><div class="product-content"><h3 class="product-name">Electronics</h3><p class="review-count">Headphones, earbuds, smart devices</p></div></div>
+                    <div class="product-card"><div class="product-content"><h3 class="product-name">Accessories</h3><p class="review-count">Watches, sunglasses, lifestyle</p></div></div>
+                    <div class="product-card"><div class="product-content"><h3 class="product-name">Featured</h3><p class="review-count">Handpicked premium products</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deals Section -->
+        <section class="products" id="deals">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Deals</h2>
+                    <p>Limited-time offers on our bestselling products.</p>
+                </div>
+                <div class="products-grid" id="dealsGrid">
+                    <!-- JS can populate sale items from products list -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishlist Section -->
+        <section class="products" id="wishlist">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Your Wishlist</h2>
+                    <p>Products you've saved to view later.</p>
+                </div>
+                <div class="products-grid" id="wishlistGrid"></div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section class="products" id="orders">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Your Orders</h2>
+                    <p>Track your recent orders and purchases.</p>
+                </div>
+                <div id="ordersList"></div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section class="products" id="profile">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Your Profile</h2>
+                    <p>Manage your account details.</p>
+                </div>
+                <div class="product-card"><div class="product-content">
+                    <div id="profileDetails" class="review-count">Sign in to view your profile details.</div>
+                </div></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="products" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>About CartConquer</h2>
+                    <p>Your destination for premium products and exceptional shopping experiences in India.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-content">
+                        <p class="review-count">We bring you the best of electronics and accessories with a focus on quality, design, and value. Shop confidently with transparent pricing in ₹ INR and fast support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Company Info -->
+                <div class="footer-section">
+                    <h3 class="footer-logo">CartConquer</h3>
+                    <p>Your destination for premium products and exceptional shopping experiences.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <nav class="footer-nav">
+                        <a href="#about">About Us</a>
+                        <a href="#shop">Shop</a>
+                        <a href="#categories">Categories</a>
+                        <a href="#deals">Deals</a>
+                        <a href="#contact">Contact</a>
+                    </nav>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <nav class="footer-nav">
+                        <a href="#">Help Center</a>
+                        <a href="#">Returns & Exchanges</a>
+                        <a href="#">Shipping Info</a>
+                        <a href="#">Size Guide</a>
+                        <a href="#">Track Your Order</a>
+                    </nav>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-section" id="contact">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to get special offers and latest updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                    
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            support@cartconquer.com
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            +91 (555) 123-4567
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            123 Commerce St, Mumbai, Maharashtra 400001
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 CartConquer. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
